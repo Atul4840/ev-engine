@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+//////////////////////////////////////////////////////
+// HOT TABLES (LATEST STATE)
+// Fast reads for dashboards / current status
+//////////////////////////////////////////////////////
+
+model VehicleLiveStatus {
+  vehicleId        String   @id
+  soc              Decimal
+  kwhDeliveredDc   Decimal
+  batteryTemp      Decimal
+  updatedAt        DateTime
+}
+
+model MeterLiveStatus {
+  meterId          String   @id
+  kwhConsumedAc    Decimal
+  voltage          Decimal
+  updatedAt        DateTime
+}
+
+//////////////////////////////////////////////////////
+// COLD TABLES (HISTORICAL TELEMETRY)
+// Append-only, write-heavy, time-series data
+//////////////////////////////////////////////////////
+
+model VehicleTelemetryHistory {
+  id             BigInt   @id @default(autoincrement())
+  vehicleId      String
+  soc            Decimal  @db.Decimal(10, 3)
+  kwhDeliveredDc Decimal  @db.Decimal(10, 3)
+  batteryTemp    Decimal  @db.Decimal(10, 3)
+  timestamp      DateTime
+
+  @@index([vehicleId, timestamp])
+}
+
+model MeterTelemetryHistory {
+  id            BigInt   @id @default(autoincrement())
+  meterId       String
+  kwhConsumedAc Decimal  @db.Decimal(10, 3)
+  voltage       Decimal  @db.Decimal(10, 3)
+  timestamp     DateTime
+
+  @@index([meterId, timestamp])
+}
+
+
