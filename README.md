@@ -319,3 +319,4 @@ Efficiency = Total DC Delivered / Total AC Consumed
 ## Final Notes
 
 This system is designed to behave like **real fleet‑scale telemetry platforms** used in EV charging, energy, and IoT domains — prioritizing correctness, performance, and long‑term scalability.
+# ev-engine
